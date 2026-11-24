@@ -1,5 +1,3 @@
-
-
 package com.gna.campuscompanion.data.repositories
 
 import com.gna.campuscompanion.data.models.Club
