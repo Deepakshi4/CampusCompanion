@@ -73,7 +73,7 @@ class ResourcesFragment : Fragment() {
             filterList()
         }
 
-        binding.etSearchResource.addTextChangedWatcher(object : TextWatcher {
+        binding.etSearchResource.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
                 filterList()
