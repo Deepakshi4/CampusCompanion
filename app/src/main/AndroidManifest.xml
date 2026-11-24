@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_resources"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_resources"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GNACampusCompanion">
+
+        <!-- Splash Screen (Launcher) -->
+        <activity
+            android:name=".presentation.auth.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.GNACampusCompanion">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Authentication -->
+        <activity
+            android:name=".presentation.auth.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.auth.RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.auth.ForgotPasswordActivity"
+            android:exported="false" />
+
+        <!-- Student Experience -->
+        <activity
+            android:name=".presentation.dashboard.StudentMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.announcements.AnnouncementDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.events.EventDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.clubs.ClubsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.clubs.ClubDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.campusmap.CampusMapActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.emergency.EmergencyContactsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.lostfound.LostFoundActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.lostfound.ReportItemActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.complaints.ComplaintsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.complaints.NewComplaintActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.complaints.ComplaintDetailActivity"
+            android:exported="false" />
+
+        <!-- Administrator Suite -->
+        <activity
+            android:name=".presentation.admin.AdminMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.admin.AdminAnnouncementsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.admin.AdminEventsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.admin.AdminComplaintsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.admin.AdminResourcesActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

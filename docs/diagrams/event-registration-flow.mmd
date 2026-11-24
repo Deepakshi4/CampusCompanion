@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor Student
+    participant App as Android Client
+    participant VM as EventsViewModel
+    participant Firestore as Cloud Firestore
+
+    Student->>App: Opens "Events" Tab
+    App->>VM: loadEvents()
+    VM->>Firestore: GET /events where status == 'Open'
+    Firestore-->>VM: Returns List<Event>
+    VM-->>App: Emits UiState.Success(events)
+    App-->>Student: Displays Event Cards
+
+    Student->>App: Taps Event Card (e.g. "AI Hackathon")
+    App->>Student: Opens Event Detail Screen (SCR-EVNT-02)
+    App->>Firestore: GET /eventRegistrations/{eventId_userId}
+    Firestore-->>App: Not Found (Student hasn't registered yet)
+    App-->>Student: Shows active "Register for Free" button
+
+    Student->>App: Taps "Register for Free"
+    App->>VM: registerForEvent(eventId)
+    VM->>Firestore: runTransaction(check capacity & write registration)
+    
+    alt Event Capacity Reached (registeredCount >= capacity)
+        Firestore-->>VM: Transaction Aborted: "Housefull"
+        VM-->>App: Emits UiState.Error("Registration Closed: Event Full")
+        App-->>Student: Displays "Housefull" snackbar & disables button
+    else Capacity Available
+        Firestore->>Firestore: Increment registeredCount (+1)
+        Firestore->>Firestore: Create /eventRegistrations/{eventId_userId}
+        Firestore-->>VM: Transaction Success
+        VM-->>App: Emits RegistrationSuccess
+        App-->>Student: Displays Confirmed Digital Event Pass dialog
+    end

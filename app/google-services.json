@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1043693130748",
+    "project_id": "campuscompanion-c8061",
+    "storage_bucket": "campuscompanion-c8061.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043693130748:android:3543b356ef5babef5c9879",
+        "android_client_info": {
+          "package_name": "com.gna.campuscompanion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOpQDgdQQvsjqJrZaBjRWSsZFWP8hCHfM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

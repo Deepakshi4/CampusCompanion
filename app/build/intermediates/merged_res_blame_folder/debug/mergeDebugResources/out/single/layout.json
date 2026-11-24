@@ -1,0 +1,142 @@
+[
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_complaint_detail.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_complaint_detail.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_admin_main.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_admin_main.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_admin_announcements.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_admin_announcements.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/fragment_profile.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_lost_found.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_lost_found.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_emergency_contact.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_emergency_contact.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_student_main.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_student_main.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_report_item.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_report_item.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/fragment_explore.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/fragment_explore.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_registration_ticket.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_registration_ticket.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_register.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_academic_resource.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_academic_resource.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_announcement.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_announcement.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_new_complaint.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_new_complaint.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_admin_resources.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_admin_resources.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_event.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_event.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_club_detail.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_club_detail.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_forgot_password.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_forgot_password.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_announcement_detail.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_announcement_detail.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_campus_location.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_campus_location.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/fragment_home.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_clubs.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_clubs.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_complaint.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_complaint.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_admin_complaints.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_admin_complaints.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_login.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_lost_found.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_lost_found.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_splash.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_emergency_contacts.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_emergency_contacts.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_complaints.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_complaints.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_admin_events.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_admin_events.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/item_club.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/item_club.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_campus_map.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_campus_map.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/fragment_resources.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/fragment_resources.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/activity_event_detail.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/activity_event_detail.xml"
+    },
+    {
+        "merged": "com.gna.campuscompanion.app-mergeDebugResources-58:/layout/fragment_events.xml",
+        "source": "com.gna.campuscompanion.app-main-61:/layout/fragment_events.xml"
+    }
+]

@@ -1,0 +1,20 @@
+flowchart TD
+    AdminLogin["Administrator Logs In"] --> AdminDash["Admin Dashboard (SCR-ADM-01)"]
+    AdminDash --> MetricCheck["Inspect Summary Metrics (Announcements, Events, Complaints)"]
+    
+    MetricCheck --> AdminAction{"Select Management Action"}
+    
+    AdminAction -- "Publish Announcement" --> NewAnnc["Open Notice Composer"]
+    NewAnnc --> SetUrgency["Enter Title, Body, Category, Mark Urgent?"]
+    SetUrgency --> PostAnnc["Write to Firestore & dispatch FCM push notification"]
+    
+    AdminAction -- "Schedule Event" --> NewEvnt["Open Event Scheduler"]
+    NewEvnt --> SetCap["Set Title, Date, Venue, Max Capacity Cap"]
+    SetCap --> PostEvnt["Write to /events"]
+    
+    AdminAction -- "Moderate Complaints" --> ListComp["Browse Complaints by Status"]
+    ListComp --> SelectComp["Select Pending Complaint"]
+    SelectComp --> UpdateStatus["Update Status & Append Admin Remarks"]
+    
+    AdminAction -- "Upload Study Notes" --> UploadRes["Select Semester, Subject, Attach PDF"]
+    UploadRes --> StoragePDF["Upload to /academic_resources/ & update Firestore"]

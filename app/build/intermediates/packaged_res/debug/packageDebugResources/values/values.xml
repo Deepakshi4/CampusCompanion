@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_light">#F6F8FA</color>
+    <color name="brand_accent">#168C88</color>
+    <color name="brand_accent_dark">#0F6B68</color>
+    <color name="brand_accent_light">#38A39F</color>
+    <color name="brand_accent_tint">#E6F7F6</color>
+    <color name="brand_primary">#172B4D</color>
+    <color name="brand_primary_dark">#10213A</color>
+    <color name="brand_primary_light">#2C3E5D</color>
+    <color name="divider_line">#E6EAF0</color>
+    <color name="shimmer_base">#E2E8F0</color>
+    <color name="shimmer_highlight">#F8FAFC</color>
+    <color name="status_success">#23865B</color>
+    <color name="status_success_tint">#EDFAF3</color>
+    <color name="status_urgent">#C74747</color>
+    <color name="status_urgent_tint">#FDF2F2</color>
+    <color name="status_warning">#D99A35</color>
+    <color name="status_warning_tint">#FEF8EC</color>
+    <color name="stroke_border">#D1D9E2</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_elevated">#F9FAFB</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="tag_academic">#3B82F6</color>
+    <color name="tag_academic_tint">#EFF6FF</color>
+    <color name="tag_events">#F59E0B</color>
+    <color name="tag_events_tint">#FFFBEB</color>
+    <color name="tag_exam">#8B5CF6</color>
+    <color name="tag_exam_tint">#F5F3FF</color>
+    <color name="tag_placement">#10B981</color>
+    <color name="tag_placement_tint">#ECFDF5</color>
+    <color name="text_on_accent">#FFFFFF</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_primary">#202938</color>
+    <color name="text_secondary">#687386</color>
+    <color name="text_tertiary">#9AA5B5</color>
+    <color name="transparent">#00000000</color>
+    <dimen name="app_bar_height">60dp</dimen>
+    <dimen name="avatar_size_lg">80dp</dimen>
+    <dimen name="avatar_size_md">48dp</dimen>
+    <dimen name="avatar_size_sm">36dp</dimen>
+    <dimen name="btn_height_compact">36dp</dimen>
+    <dimen name="btn_height_primary">50dp</dimen>
+    <dimen name="elevation_card">1dp</dimen>
+    <dimen name="elevation_dialog">6dp</dimen>
+    <dimen name="elevation_none">0dp</dimen>
+    <dimen name="elevation_raised">3dp</dimen>
+    <dimen name="input_field_height">54dp</dimen>
+    <dimen name="quick_action_size">56dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_xs">4dp</dimen>
+    <dimen name="spacing_2xl">24dp</dimen>
+    <dimen name="spacing_2xs">2dp</dimen>
+    <dimen name="spacing_3xl">32dp</dimen>
+    <dimen name="spacing_4xl">48dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_xl">20dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_display">26sp</dimen>
+    <dimen name="text_headline">22sp</dimen>
+    <dimen name="text_micro">10sp</dimen>
+    <dimen name="text_subtitle">15sp</dimen>
+    <dimen name="text_title">18sp</dimen>
+    <dimen name="touch_target_min">48dp</dimen>
+    <string name="action_campus_map">Campus Map</string>
+    <string name="action_complaints">Complaints</string>
+    <string name="action_emergency">Emergency SOS</string>
+    <string name="action_lost_found">Lost &amp; Found</string>
+    <string name="admin_annc_btn">Manage Circulars</string>
+    <string name="admin_comp_btn">Triage Grievances</string>
+    <string name="admin_events_btn">Manage Events</string>
+    <string name="admin_res_btn">Upload Notes</string>
+    <string name="admin_title">Admin Management Hub</string>
+    <string name="annc_cat_academic">Academic</string>
+    <string name="annc_cat_all">All</string>
+    <string name="annc_cat_events">Events</string>
+    <string name="annc_cat_exam">Examination</string>
+    <string name="annc_cat_placement">Placement</string>
+    <string name="annc_cat_urgent">Urgent</string>
+    <string name="annc_empty">No announcements found in this category.</string>
+    <string name="annc_search_hint">Search notices by topic or title…</string>
+    <string name="annc_title">Campus Circulars</string>
+    <string name="app_name">GNA Campus Companion</string>
+    <string name="auth_back_to_login">Back to Login</string>
+    <string name="auth_confirm_password">Confirm Password</string>
+    <string name="auth_department">Faculty / Department</string>
+    <string name="auth_email_hint">University Email ID</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_full_name">Full Name</string>
+    <string name="auth_have_account">Already registered? </string>
+    <string name="auth_login_link">Sign In</string>
+    <string name="auth_no_account">New Student? </string>
+    <string name="auth_password_hint">Password</string>
+    <string name="auth_register_btn">Register as Student</string>
+    <string name="auth_register_link">Create Account</string>
+    <string name="auth_register_sub">Register with your official GNA student credentials</string>
+    <string name="auth_register_title">Student Registration</string>
+    <string name="auth_reset_btn">Send Reset Link</string>
+    <string name="auth_reset_sub">Enter your registered email to receive a password reset link</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_roll_no">Roll Number / Registration No</string>
+    <string name="auth_semester">Academic Semester</string>
+    <string name="auth_sign_in_btn">Sign In</string>
+    <string name="auth_sign_in_sub">Sign in to access your GNA University campus portal</string>
+    <string name="auth_welcome_back">Welcome Back</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_retry">Tap to Retry</string>
+    <string name="common_save">Save Changes</string>
+    <string name="comp_new_btn">Submit Grievance</string>
+    <string name="comp_status_progress">In Progress</string>
+    <string name="comp_status_rejected">Closed / Rejected</string>
+    <string name="comp_status_resolved">Resolved</string>
+    <string name="comp_status_review">Under Review</string>
+    <string name="comp_status_submitted">Submitted</string>
+    <string name="comp_title">Grievance Redressal</string>
+    <string name="dash_greeting_afternoon">Good Afternoon,</string>
+    <string name="dash_greeting_evening">Good Evening,</string>
+    <string name="dash_greeting_morning">Good Morning,</string>
+    <string name="dash_latest_announcements">Latest Circulars</string>
+    <string name="dash_quick_actions">Campus Services</string>
+    <string name="dash_read_more">Read Details ></string>
+    <string name="dash_upcoming_events">Upcoming Events</string>
+    <string name="dash_urgent_alert">URGENT ANNOUNCEMENT</string>
+    <string name="dash_view_all">View All</string>
+    <string name="emrg_call_now">Call Now</string>
+    <string name="emrg_subtitle">Immediate Assistance &amp; 24x7 Helplines</string>
+    <string name="emrg_title">Emergency Response</string>
+    <string name="events_cancel_reg">Cancel Registration</string>
+    <string name="events_housefull_btn">Registration Closed (Full)</string>
+    <string name="events_register_btn">Register for Free</string>
+    <string name="events_registered_btn">Pass Confirmed</string>
+    <string name="events_seats_left">%1$d / %2$d Seats Reserved</string>
+    <string name="events_tab_my_passes">My Registrations</string>
+    <string name="events_tab_upcoming">Upcoming Events</string>
+    <string name="events_title">Campus Events &amp; Workshops</string>
+    <string name="gcm_defaultSenderId" translatable="false">1043693130748</string>
+    <string name="google_api_key" translatable="false">AIzaSyCOpQDgdQQvsjqJrZaBjRWSsZFWP8hCHfM</string>
+    <string name="google_app_id" translatable="false">1:1043693130748:android:3543b356ef5babef5c9879</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyCOpQDgdQQvsjqJrZaBjRWSsZFWP8hCHfM</string>
+    <string name="google_storage_bucket" translatable="false">campuscompanion-c8061.firebasestorage.app</string>
+    <string name="lf_claim_btn">Claim Item / Contact</string>
+    <string name="lf_report_btn">Report Item</string>
+    <string name="lf_status_open">Open Listing</string>
+    <string name="lf_status_resolved">Resolved / Returned</string>
+    <string name="lf_tab_found">Found Items</string>
+    <string name="lf_tab_lost">Lost Items</string>
+    <string name="lf_title">Lost &amp; Found Directory</string>
+    <string name="map_navigate_btn">Navigate via Google Maps</string>
+    <string name="map_subtitle">Interactive Building &amp; Facility Directory</string>
+    <string name="map_title">GNA Campus Guide</string>
+    <string name="nav_events">Events</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_resources">Resources</string>
+    <string name="profile_sign_out">Sign Out</string>
+    <string name="profile_title">Student Profile</string>
+    <string name="project_id" translatable="false">campuscompanion-c8061</string>
+    <string name="res_download_btn">Download PDF</string>
+    <string name="res_subtitle">Lecture Notes, Lab Manuals &amp; Syllabus</string>
+    <string name="res_title">Academic Resources</string>
+    <string name="university_name">GNA University, Phagwara</string>
+    <string name="university_tagline">Smart Academic &amp; Student Ecosystem</string>
+    <style name="Theme.GNACampusCompanion" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/surface_white</item>
+
+        <item name="colorSecondary">@color/brand_accent</item>
+        <item name="colorOnSecondary">@color/text_on_accent</item>
+        <item name="colorSecondaryContainer">@color/brand_accent_tint</item>
+        <item name="colorOnSecondaryContainer">@color/brand_accent_dark</item>
+
+        
+        <item name="android:statusBarColor">@color/brand_primary_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/surface_white</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        
+        <item name="android:colorBackground">@color/background_light</item>
+        <item name="colorSurface">@color/surface_white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        
+        <item name="materialButtonStyle">@style/Widget.Campus.Button.Primary</item>
+        <item name="textInputStyle">@style/Widget.Campus.TextInputLayout</item>
+    </style>
+    <style name="Widget.Campus.Button.Accent" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_accent</item>
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:minHeight">@dimen/btn_height_primary</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Campus.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="strokeColor">@color/brand_primary</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:minHeight">@dimen/btn_height_primary</item>
+    </style>
+    <style name="Widget.Campus.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_primary</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:minHeight">@dimen/btn_height_primary</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="elevation">@dimen/elevation_none</item>
+    </style>
+    <style name="Widget.Campus.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface_card</item>
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardElevation">@dimen/elevation_card</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/divider_line</item>
+    </style>
+    <style name="Widget.Campus.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/brand_primary</item>
+        <item name="boxStrokeWidth">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="hintTextColor">@color/brand_primary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+        <item name="boxBackgroundColor">@color/surface_white</item>
+    </style>
+</resources>

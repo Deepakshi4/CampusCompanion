@@ -1,0 +1,38 @@
+flowchart TD
+    subgraph PresentationLayer["Presentation Layer (UI & State)"]
+        UI["Activities & Fragments (View Binding / Material 3)"]
+        VM["ViewModels (StateFlow / LiveData)"]
+        State["UI State / UI Event (Sealed Interfaces)"]
+    end
+
+    subgraph DomainLayer["Domain Layer (Optional / Business Rules)"]
+        UC["Use Cases / Interactors"]
+    end
+
+    subgraph DataLayer["Data Layer (Single Source of Truth)"]
+        Repo["Repositories (Repository Pattern)"]
+        Remote["Remote Data Sources (Firebase SDKs & Google Maps)"]
+        Local["Local Data Sources (EncryptedSharedPreferences / Datastore)"]
+    end
+
+    subgraph CloudServices["External Cloud & Services"]
+        FAuth["Firebase Authentication"]
+        FFirestore["Cloud Firestore"]
+        FStorage["Firebase Storage"]
+        FCM["Firebase Cloud Messaging"]
+        GMaps["Google Maps SDK"]
+    end
+
+    UI -->|User Events| VM
+    VM -->|Observes State| UI
+    VM --> State
+    VM -->|Calls| UC
+    UC -->|Invokes| Repo
+    VM -.->|Direct Repository Access where simple| Repo
+    Repo --> Remote
+    Repo --> Local
+    Remote --> FAuth
+    Remote --> FFirestore
+    Remote --> FStorage
+    Remote --> FCM
+    Remote --> GMaps

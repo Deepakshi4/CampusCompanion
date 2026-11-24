@@ -1,0 +1,16 @@
+flowchart TD
+    StudentLanded["Student lands on Home Dashboard"] --> CheckUrgent{"Any Urgent Notices?"}
+    
+    CheckUrgent -- Yes --> RenderBanner["Display Top Red Alert Banner"]
+    CheckUrgent -- No --> RenderStandard["Display Standard Campus Header"]
+    
+    RenderBanner --> ActionsGrid["Quick Action Grid & Event Carousel"]
+    RenderStandard --> ActionsGrid
+    
+    ActionsGrid --> Choice{"Student Selection"}
+    Choice -- "Campus Map" --> MapFlow["Interactive Map (SCR-MAP-01)"]
+    Choice -- "Emergency SOS" --> EmergencyFlow["Speed-Dial Directory (SCR-EMRG-01)"]
+    Choice -- "Lost & Found" --> LostFoundFlow["Lost & Found Directory (SCR-LOST-01)"]
+    Choice -- "Complaints" --> ComplaintFlow["Grievances Tracker (SCR-COMP-01)"]
+    Choice -- "Bottom Nav: Events" --> EventFlow["Events Catalog (SCR-EVNT-01)"]
+    Choice -- "Bottom Nav: Resources" --> ResourceFlow["Academic Notes (SCR-RES-01)"]

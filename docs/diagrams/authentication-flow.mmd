@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    actor User as Student / Admin
+    participant App as Android Client (AuthActivity)
+    participant Auth as Firebase Auth
+    participant Firestore as Cloud Firestore
+    
+    User->>App: Submits Email & Password
+    App->>Auth: signInWithEmailAndPassword()
+    Auth-->>App: Returns AuthResult (UID, Token)
+    App->>Firestore: GET /users/{UID}
+    Firestore-->>App: Returns UserDocument (role="student" | "admin")
+    alt role == "admin"
+        App->>User: Navigates to AdminMainActivity (Management Suite)
+    else role == "student"
+        App->>User: Navigates to StudentMainActivity (BottomNav Shell)
+    end

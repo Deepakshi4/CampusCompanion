@@ -1,0 +1,153 @@
+erDiagram
+    USERS ||--o{ EVENT_REGISTRATIONS : registers
+    USERS ||--o{ COMPLAINTS : submits
+    USERS ||--o{ LOST_AND_FOUND : reports
+    USERS ||--o{ NOTIFICATIONS : receives
+    EVENTS ||--o{ EVENT_REGISTRATIONS : contains
+    CLUBS ||--o{ EVENTS : hosts
+
+    USERS {
+        string uid PK
+        string email
+        string fullName
+        string role
+        string department
+        string semester
+        string phone
+        string profileImageUrl
+        string fcmToken
+        timestamp createdAt
+    }
+
+    ANNOUNCEMENTS {
+        string id PK
+        string title
+        string description
+        string category
+        boolean isUrgent
+        string authorId
+        string authorName
+        string attachmentUrl
+        timestamp publishedAt
+    }
+
+    EVENTS {
+        string id PK
+        string title
+        string description
+        string category
+        string venue
+        timestamp eventDate
+        string startTime
+        string endTime
+        int capacity
+        int registeredCount
+        string bannerImageUrl
+        string organizerClubId
+        string organizerName
+        string status
+        timestamp createdAt
+    }
+
+    EVENT_REGISTRATIONS {
+        string id PK
+        string eventId FK
+        string userId FK
+        string studentName
+        string studentRollNo
+        string studentEmail
+        timestamp registeredAt
+        string status
+    }
+
+    CLUBS {
+        string id PK
+        string name
+        string category
+        string description
+        string logoUrl
+        string facultyAdvisor
+        string studentLeadName
+        string contactEmail
+        string meetingSchedule
+        array tags
+    }
+
+    LOST_AND_FOUND {
+        string id PK
+        string title
+        string description
+        string type
+        string category
+        string location
+        timestamp dateReported
+        string imageUrl
+        string reportedByUserId FK
+        string reporterName
+        string status
+        timestamp createdAt
+    }
+
+    CAMPUS_LOCATIONS {
+        string id PK
+        string name
+        string category
+        string block
+        string floorInfo
+        double latitude
+        double longitude
+        string description
+        string imageUrl
+        string operatingHours
+    }
+
+    EMERGENCY_CONTACTS {
+        string id PK
+        string title
+        string category
+        string phoneNumber
+        string alternateNumber
+        string location
+        string availability
+        int priorityOrder
+    }
+
+    COMPLAINTS {
+        string id PK
+        string trackingId
+        string userId FK
+        string studentName
+        string category
+        string description
+        string location
+        string imageUrl
+        string status
+        string adminRemarks
+        timestamp submittedAt
+        timestamp resolvedAt
+    }
+
+    RESOURCES {
+        string id PK
+        string title
+        string course
+        int semester
+        string subject
+        string fileUrl
+        string fileType
+        long fileSizeBytes
+        string uploadedByUserId FK
+        string uploadedByName
+        timestamp uploadedAt
+    }
+
+    NOTIFICATIONS {
+        string id PK
+        string userId FK
+        string title
+        string body
+        string type
+        string targetId
+        boolean isRead
+        timestamp timestamp
+    }

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">GNA Campus Companion</string>
+    <string name="university_name">GNA University, Phagwara</string>
+    <string name="university_tagline">Smart Academic &amp; Student Ecosystem</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_events">Events</string>
+    <string name="nav_resources">Resources</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Authentication -->
+    <string name="auth_welcome_back">Welcome Back</string>
+    <string name="auth_sign_in_sub">Sign in to access your GNA University campus portal</string>
+    <string name="auth_email_hint">University Email ID</string>
+    <string name="auth_password_hint">Password</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_sign_in_btn">Sign In</string>
+    <string name="auth_no_account">New Student? </string>
+    <string name="auth_register_link">Create Account</string>
+    <string name="auth_register_title">Student Registration</string>
+    <string name="auth_register_sub">Register with your official GNA student credentials</string>
+    <string name="auth_full_name">Full Name</string>
+    <string name="auth_roll_no">Roll Number / Registration No</string>
+    <string name="auth_department">Faculty / Department</string>
+    <string name="auth_semester">Academic Semester</string>
+    <string name="auth_confirm_password">Confirm Password</string>
+    <string name="auth_register_btn">Register as Student</string>
+    <string name="auth_have_account">Already registered? </string>
+    <string name="auth_login_link">Sign In</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_reset_sub">Enter your registered email to receive a password reset link</string>
+    <string name="auth_reset_btn">Send Reset Link</string>
+    <string name="auth_back_to_login">Back to Login</string>
+
+    <!-- Dashboard -->
+    <string name="dash_greeting_morning">Good Morning,</string>
+    <string name="dash_greeting_afternoon">Good Afternoon,</string>
+    <string name="dash_greeting_evening">Good Evening,</string>
+    <string name="dash_urgent_alert">URGENT ANNOUNCEMENT</string>
+    <string name="dash_read_more">Read Details &gt;</string>
+    <string name="dash_quick_actions">Campus Services</string>
+    <string name="dash_upcoming_events">Upcoming Events</string>
+    <string name="dash_latest_announcements">Latest Circulars</string>
+    <string name="dash_view_all">View All</string>
+
+    <!-- Quick Actions -->
+    <string name="action_campus_map">Campus Map</string>
+    <string name="action_emergency">Emergency SOS</string>
+    <string name="action_lost_found">Lost &amp; Found</string>
+    <string name="action_complaints">Complaints</string>
+
+    <!-- Announcements -->
+    <string name="annc_title">Campus Circulars</string>
+    <string name="annc_search_hint">Search notices by topic or title…</string>
+    <string name="annc_cat_all">All</string>
+    <string name="annc_cat_academic">Academic</string>
+    <string name="annc_cat_exam">Examination</string>
+    <string name="annc_cat_placement">Placement</string>
+    <string name="annc_cat_events">Events</string>
+    <string name="annc_cat_urgent">Urgent</string>
+    <string name="annc_empty">No announcements found in this category.</string>
+
+    <!-- Events -->
+    <string name="events_title">Campus Events &amp; Workshops</string>
+    <string name="events_tab_upcoming">Upcoming Events</string>
+    <string name="events_tab_my_passes">My Registrations</string>
+    <string name="events_register_btn">Register for Free</string>
+    <string name="events_registered_btn">Pass Confirmed</string>
+    <string name="events_housefull_btn">Registration Closed (Full)</string>
+    <string name="events_seats_left">%1$d / %2$d Seats Reserved</string>
+    <string name="events_cancel_reg">Cancel Registration</string>
+
+    <!-- Lost and Found -->
+    <string name="lf_title">Lost &amp; Found Directory</string>
+    <string name="lf_tab_lost">Lost Items</string>
+    <string name="lf_tab_found">Found Items</string>
+    <string name="lf_report_btn">Report Item</string>
+    <string name="lf_claim_btn">Claim Item / Contact</string>
+    <string name="lf_status_open">Open Listing</string>
+    <string name="lf_status_resolved">Resolved / Returned</string>
+
+    <!-- Campus Map -->
+    <string name="map_title">GNA Campus Guide</string>
+    <string name="map_subtitle">Interactive Building &amp; Facility Directory</string>
+    <string name="map_navigate_btn">Navigate via Google Maps</string>
+
+    <!-- Emergency Contacts -->
+    <string name="emrg_title">Emergency Response</string>
+    <string name="emrg_subtitle">Immediate Assistance &amp; 24x7 Helplines</string>
+    <string name="emrg_call_now">Call Now</string>
+
+    <!-- Complaints & Grievances -->
+    <string name="comp_title">Grievance Redressal</string>
+    <string name="comp_new_btn">Submit Grievance</string>
+    <string name="comp_status_submitted">Submitted</string>
+    <string name="comp_status_review">Under Review</string>
+    <string name="comp_status_progress">In Progress</string>
+    <string name="comp_status_resolved">Resolved</string>
+    <string name="comp_status_rejected">Closed / Rejected</string>
+
+    <!-- Academic Resources -->
+    <string name="res_title">Academic Resources</string>
+    <string name="res_subtitle">Lecture Notes, Lab Manuals &amp; Syllabus</string>
+    <string name="res_download_btn">Download PDF</string>
+
+    <!-- Admin Portal -->
+    <string name="admin_title">Admin Management Hub</string>
+    <string name="admin_annc_btn">Manage Circulars</string>
+    <string name="admin_events_btn">Manage Events</string>
+    <string name="admin_comp_btn">Triage Grievances</string>
+    <string name="admin_res_btn">Upload Notes</string>
+
+    <!-- Profile & Common -->
+    <string name="profile_title">Student Profile</string>
+    <string name="profile_sign_out">Sign Out</string>
+    <string name="common_retry">Tap to Retry</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_save">Save Changes</string>
+    <string name="common_cancel">Cancel</string>
+</resources>
