@@ -5,96 +5,135 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/spacing_lg"
-    android:layout_marginVertical="@dimen/spacing_xs"
-    style="@style/Widget.Campus.Card">
+    android:layout_marginVertical="5dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/divider_line"
+    app:cardBackgroundColor="@color/surface_card"
+    app:rippleColor="@color/brand_accent_tint">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_lg">
+        android:orientation="horizontal">
 
-        <!-- Header: Category Tag & Urgency / Date -->
+        <!-- Semantic Left Accent Strip -->
+        <View
+            android:id="@+id/viewAccentStrip"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:background="@color/brand_accent" />
+
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_lg">
 
-            <TextView
-                android:id="@+id/tvCategory"
-                android:layout_width="wrap_content"
+            <!-- Header: Category Tag & Urgency / Date -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_tag_chip"
-                android:paddingHorizontal="@dimen/spacing_sm"
-                android:paddingVertical="@dimen/spacing_2xs"
-                android:text="Examination"
-                android:textColor="@color/brand_accent_dark"
-                android:textSize="@dimen/text_caption"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvCategory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag_chip"
+                    android:paddingHorizontal="@dimen/spacing_md"
+                    android:paddingVertical="3dp"
+                    android:text="Examination"
+                    android:textColor="@color/brand_accent_dark"
+                    android:textSize="@dimen/text_micro"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvUrgentBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:background="@drawable/bg_urgent_banner"
+                    android:paddingHorizontal="@dimen/spacing_sm"
+                    android:paddingVertical="3dp"
+                    android:text="URGENT"
+                    android:textColor="@color/status_urgent"
+                    android:textSize="@dimen/text_micro"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Dec 01, 2026"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="@dimen/text_micro" />
+            </LinearLayout>
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:text="MCA 3rd Semester Examination Timetable Released"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_subtitle"
                 android:textStyle="bold" />
 
+            <!-- Snippet -->
             <TextView
-                android:id="@+id/tvUrgentBadge"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvContent"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_xs"
-                android:background="@drawable/bg_urgent_banner"
-                android:paddingHorizontal="@dimen/spacing_sm"
-                android:paddingVertical="@dimen/spacing_2xs"
-                android:text="URGENT"
-                android:textColor="@color/status_urgent"
-                android:textSize="@dimen/text_micro"
-                android:textStyle="bold"
-                android:visibility="gone"
-                tools:visibility="visible" />
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:lineSpacingMultiplier="1.15"
+                android:text="The final theory and practical examination schedule has been approved by the Office of the Controller of Examinations."
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body" />
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
-            <TextView
-                android:id="@+id/tvDate"
-                android:layout_width="wrap_content"
+            <!-- Footer Author & Read Arrow -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="2 hrs ago"
-                android:textColor="@color/text_tertiary"
-                android:textSize="@dimen/text_caption" />
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvAuthor"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Office of the Controller of Examinations"
+                    android:textColor="@color/brand_accent_dark"
+                    android:textSize="@dimen/text_caption"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:rotation="180"
+                    android:src="@drawable/ic_arrow_back"
+                    app:tint="@color/text_tertiary" />
+            </LinearLayout>
+
         </LinearLayout>
-
-        <!-- Title -->
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:text="MCA 3rd Semester Examination Timetable Released"
-            android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_title"
-            android:textStyle="bold" />
-
-        <!-- Snippet -->
-        <TextView
-            android:id="@+id/tvContent"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_xs"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:text="The final theory and practical examination schedule has been approved by the Office of the Controller of Examinations."
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/text_body" />
-
-        <!-- Footer Author -->
-        <TextView
-            android:id="@+id/tvAuthor"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:text="Office of the Controller of Examinations"
-            android:textColor="@color/brand_accent"
-            android:textSize="@dimen/text_caption"
-            android:textStyle="bold" />
-
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

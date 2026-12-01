@@ -28,7 +28,7 @@ class NewComplaintActivity : AppCompatActivity() {
         binding.newCompToolbar.setNavigationOnClickListener { finish() }
 
         binding.btnSubmitComplaint.setOnClickListener {
-            val category = binding.etCategory.text.toString().trim()
+            val category = binding.etCategory.text.toString().trim().ifEmpty { "General" }
             val location = binding.etLocation.text.toString().trim()
             val description = binding.etDescription.text.toString().trim()
 
@@ -63,9 +63,19 @@ class NewComplaintActivity : AppCompatActivity() {
 
             binding.btnSubmitComplaint.isEnabled = false
             lifecycleScope.launch {
-                complaintsRepo.submitComplaint(complaint)
-                Toast.makeText(this@NewComplaintActivity, "Grievance filed! Ticket: $trackingId", Toast.LENGTH_LONG).show()
-                finish()
+                val result = complaintsRepo.submitComplaint(complaint)
+                if (result.isSuccess) {
+                    Toast.makeText(
+                        this@NewComplaintActivity,
+                        "Grievance filed! Ticket: $trackingId",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    finish()
+                } else {
+                    binding.btnSubmitComplaint.isEnabled = true
+                    val err = result.exceptionOrNull()?.message ?: "Failed to submit grievance"
+                    Toast.makeText(this@NewComplaintActivity, err, Toast.LENGTH_LONG).show()
+                }
             }
         }
     }

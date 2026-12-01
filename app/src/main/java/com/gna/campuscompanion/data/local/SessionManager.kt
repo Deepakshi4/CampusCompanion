@@ -18,7 +18,7 @@ class SessionManager(context: Context) {
         private const val KEY_SEM = "semester"
         private const val KEY_ROLL = "roll_number"
         private const val KEY_PHONE = "phone"
-        private const val KEY_DATA_SEEDED = "data_seeded_v1"
+        private const val KEY_DATA_SEEDED = "data_seeded_v2"
     }
 
     fun saveUserSession(user: User) {

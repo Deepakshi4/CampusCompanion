@@ -1,6 +1,7 @@
 package com.gna.campuscompanion.presentation.admin
 
 import android.os.Bundle
+import android.view.View
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -10,8 +11,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.gna.campuscompanion.data.local.SessionManager
 import com.gna.campuscompanion.data.models.Complaint
 import com.gna.campuscompanion.data.repositories.ComplaintsRepository
+import com.gna.campuscompanion.data.sample.DataSeeder
 import com.gna.campuscompanion.databinding.ActivityAdminComplaintsBinding
 import com.gna.campuscompanion.presentation.adapters.ComplaintsAdapter
 import kotlinx.coroutines.launch
@@ -35,7 +38,10 @@ class AdminComplaintsActivity : AppCompatActivity() {
         binding.rvAdminComplaints.layoutManager = LinearLayoutManager(this)
         binding.rvAdminComplaints.adapter = adapter
 
-        loadComplaints()
+        lifecycleScope.launch {
+            DataSeeder(SessionManager(this@AdminComplaintsActivity)).seedInitialDataIfNeeded()
+            loadComplaints()
+        }
     }
 
     private fun loadComplaints() {
@@ -55,23 +61,36 @@ class AdminComplaintsActivity : AppCompatActivity() {
             orientation = RadioGroup.VERTICAL
         }
 
-        val rbReview = RadioButton(this).apply { text = "Under Review"; id = 1 }
-        val rbProgress = RadioButton(this).apply { text = "In Progress (Maintenance Assigned)"; id = 2 }
-        val rbResolved = RadioButton(this).apply { text = "Resolved"; id = 3 }
-        val rbRejected = RadioButton(this).apply { text = "Closed / Rejected"; id = 4 }
+        val rbReview = RadioButton(this).apply {
+            id = View.generateViewId()
+            text = "Under Review"
+        }
+        val rbProgress = RadioButton(this).apply {
+            id = View.generateViewId()
+            text = "In Progress (Maintenance Assigned)"
+        }
+        val rbResolved = RadioButton(this).apply {
+            id = View.generateViewId()
+            text = "Resolved"
+        }
+        val rbRejected = RadioButton(this).apply {
+            id = View.generateViewId()
+            text = "Closed / Rejected"
+        }
 
         rgStatus.addView(rbReview)
         rgStatus.addView(rbProgress)
         rgStatus.addView(rbResolved)
         rgStatus.addView(rbRejected)
 
-        when (complaint.status) {
-            "under_review" -> rbReview.isChecked = true
-            "in_progress" -> rbProgress.isChecked = true
-            "resolved" -> rbResolved.isChecked = true
-            "rejected" -> rbRejected.isChecked = true
-            else -> rbProgress.isChecked = true
+        val initialCheckId = when (complaint.status.lowercase()) {
+            "under_review" -> rbReview.id
+            "in_progress" -> rbProgress.id
+            "resolved" -> rbResolved.id
+            "rejected" -> rbRejected.id
+            else -> rbReview.id
         }
+        rgStatus.check(initialCheckId)
 
         val etRemarks = EditText(this).apply {
             hint = "Official Admin Disposition Remarks"
@@ -87,18 +106,32 @@ class AdminComplaintsActivity : AppCompatActivity() {
             .setView(layout)
             .setPositiveButton("Update Status") { _, _ ->
                 val newStatus = when (rgStatus.checkedRadioButtonId) {
-                    1 -> "under_review"
-                    2 -> "in_progress"
-                    3 -> "resolved"
-                    4 -> "rejected"
-                    else -> "in_progress"
+                    rbReview.id -> "under_review"
+                    rbProgress.id -> "in_progress"
+                    rbResolved.id -> "resolved"
+                    rbRejected.id -> "rejected"
+                    else -> "under_review"
                 }
                 val remarks = etRemarks.text.toString().trim()
 
                 lifecycleScope.launch {
-                    complaintsRepo.updateComplaintStatus(complaint.id, newStatus, remarks)
-                    Toast.makeText(this@AdminComplaintsActivity, "Ticket updated to ${newStatus.uppercase()}", Toast.LENGTH_SHORT).show()
-                    loadComplaints()
+                    val result = complaintsRepo.updateComplaintStatus(complaint.id, newStatus, remarks)
+                    if (result.isSuccess) {
+                        val label = newStatus.replace("_", " ").replaceFirstChar { it.uppercase() }
+                        Toast.makeText(
+                            this@AdminComplaintsActivity,
+                            "Ticket updated to $label",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        loadComplaints()
+                    } else {
+                        val err = result.exceptionOrNull()?.message ?: "Permission denied or network error"
+                        Toast.makeText(
+                            this@AdminComplaintsActivity,
+                            "Failed to update ticket: $err",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
             }
             .setNegativeButton("Cancel", null)

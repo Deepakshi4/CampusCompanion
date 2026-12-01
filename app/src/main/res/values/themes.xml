@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base Application Theme: Premium Minimal Academic -->
+    <!-- Base Application Theme: Refined Academic Ecosystem -->
     <style name="Theme.GNACampusCompanion" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Brand Colors -->
         <item name="colorPrimary">@color/brand_primary</item>
@@ -39,6 +39,7 @@
         <item name="android:minHeight">@dimen/btn_height_primary</item>
         <item name="android:textSize">@dimen/text_body</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
         <item name="elevation">@dimen/elevation_none</item>
     </style>
 
@@ -50,36 +51,54 @@
         <item name="android:minHeight">@dimen/btn_height_primary</item>
         <item name="android:textSize">@dimen/text_body</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
     </style>
 
     <!-- Outlined Button -->
     <style name="Widget.Campus.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:textColor">@color/brand_primary</item>
-        <item name="strokeColor">@color/brand_primary</item>
-        <item name="strokeWidth">1.5dp</item>
+        <item name="strokeColor">@color/stroke_border</item>
+        <item name="strokeWidth">1.25dp</item>
         <item name="cornerRadius">@dimen/radius_md</item>
         <item name="android:minHeight">@dimen/btn_height_primary</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <!-- Text Input Layout -->
     <style name="Widget.Campus.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeColor">@color/brand_primary</item>
-        <item name="boxStrokeWidth">1.5dp</item>
+        <item name="boxStrokeColor">@color/brand_accent</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.75dp</item>
         <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
         <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
         <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
         <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
         <item name="hintTextColor">@color/brand_primary</item>
         <item name="android:textColorHint">@color/text_tertiary</item>
-        <item name="boxBackgroundColor">@color/surface_white</item>
+        <item name="boxBackgroundColor">@color/surface_elevated</item>
     </style>
 
-    <!-- Card Style -->
+    <!-- Refined Surface Card -->
     <style name="Widget.Campus.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="cardBackgroundColor">@color/surface_card</item>
         <item name="cardCornerRadius">@dimen/radius_lg</item>
-        <item name="cardElevation">@dimen/elevation_card</item>
+        <item name="cardElevation">2dp</item>
         <item name="strokeWidth">1dp</item>
         <item name="strokeColor">@color/divider_line</item>
+        <item name="rippleColor">@color/brand_accent_tint</item>
+    </style>
+
+    <!-- Hero / Gradient Card without border -->
+    <style name="Widget.Campus.Card.Hero" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardElevation">4dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Bottom Navigation Active Pill Indicator -->
+    <style name="Widget.Campus.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/brand_accent_tint</item>
+        <item name="android:width">60dp</item>
+        <item name="android:height">32dp</item>
     </style>
 </resources>

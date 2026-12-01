@@ -9,8 +9,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.gna.campuscompanion.data.local.SessionManager
 import com.gna.campuscompanion.data.models.Announcement
 import com.gna.campuscompanion.data.repositories.AnnouncementsRepository
+import com.gna.campuscompanion.data.sample.DataSeeder
 import com.gna.campuscompanion.databinding.ActivityAdminAnnouncementsBinding
 import com.gna.campuscompanion.presentation.adapters.AnnouncementsAdapter
 import kotlinx.coroutines.launch
@@ -38,7 +40,10 @@ class AdminAnnouncementsActivity : AppCompatActivity() {
             showCreateAnnouncementDialog()
         }
 
-        loadAnnouncements()
+        lifecycleScope.launch {
+            DataSeeder(SessionManager(this@AdminAnnouncementsActivity)).seedInitialDataIfNeeded()
+            loadAnnouncements()
+        }
     }
 
     private fun loadAnnouncements() {
@@ -82,9 +87,14 @@ class AdminAnnouncementsActivity : AppCompatActivity() {
                         publishedAt = System.currentTimeMillis()
                     )
                     lifecycleScope.launch {
-                        anncRepo.createAnnouncement(annc)
-                        Toast.makeText(this@AdminAnnouncementsActivity, "Circular published successfully!", Toast.LENGTH_SHORT).show()
-                        loadAnnouncements()
+                        val result = anncRepo.createAnnouncement(annc)
+                        if (result.isSuccess) {
+                            Toast.makeText(this@AdminAnnouncementsActivity, "Circular published successfully!", Toast.LENGTH_SHORT).show()
+                            loadAnnouncements()
+                        } else {
+                            val err = result.exceptionOrNull()?.message ?: "Failed to publish circular"
+                            Toast.makeText(this@AdminAnnouncementsActivity, "Publish failed: $err", Toast.LENGTH_LONG).show()
+                        }
                     }
                 } else {
                     Toast.makeText(this, "Title and body are required.", Toast.LENGTH_SHORT).show()
@@ -100,9 +110,14 @@ class AdminAnnouncementsActivity : AppCompatActivity() {
             .setMessage("Title: ${annc.title}\n\nDo you want to delete this announcement from the campus portal?")
             .setPositiveButton("Delete Notice") { _, _ ->
                 lifecycleScope.launch {
-                    anncRepo.deleteAnnouncement(annc.id)
-                    Toast.makeText(this@AdminAnnouncementsActivity, "Notice removed.", Toast.LENGTH_SHORT).show()
-                    loadAnnouncements()
+                    val result = anncRepo.deleteAnnouncement(annc.id)
+                    if (result.isSuccess) {
+                        Toast.makeText(this@AdminAnnouncementsActivity, "Notice removed.", Toast.LENGTH_SHORT).show()
+                        loadAnnouncements()
+                    } else {
+                        val err = result.exceptionOrNull()?.message ?: "Permission denied or network error"
+                        Toast.makeText(this@AdminAnnouncementsActivity, "Could not remove notice: $err", Toast.LENGTH_LONG).show()
+                    }
                 }
             }
             .setNegativeButton("Close", null)

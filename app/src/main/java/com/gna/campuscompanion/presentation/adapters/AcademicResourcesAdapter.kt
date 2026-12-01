@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.gna.campuscompanion.data.models.AcademicResource
 import com.gna.campuscompanion.databinding.ItemAcademicResourceBinding
+import com.gna.campuscompanion.utils.UiAnimations
 
 class AcademicResourcesAdapter(
     private var list: List<AcademicResource>,
@@ -32,9 +33,11 @@ class AcademicResourcesAdapter(
             binding.tvResourceTitle.text = item.title
             binding.tvResourceCourse.text = "${item.course} • Sem ${item.semester}"
             binding.tvResourceFormat.text = "${item.fileType} • ${item.fileSize}"
-            binding.tvResourceUploader.text = "Uploaded by: ${item.uploadedByName}"
+            binding.tvResourceUploader.text = "By ${item.uploadedByName}"
 
+            UiAnimations.applyPressScale(binding.root)
             binding.btnDownloadResource.setOnClickListener { onDownloadClick(item) }
+            binding.root.setOnClickListener { onDownloadClick(item) }
         }
     }
 }

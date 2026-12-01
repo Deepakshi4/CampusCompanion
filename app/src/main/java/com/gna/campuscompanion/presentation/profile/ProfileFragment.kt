@@ -13,6 +13,7 @@ import com.gna.campuscompanion.databinding.FragmentProfileBinding
 import com.gna.campuscompanion.presentation.auth.LoginActivity
 import com.gna.campuscompanion.presentation.complaints.ComplaintsActivity
 import com.gna.campuscompanion.presentation.emergency.EmergencyContactsActivity
+import com.gna.campuscompanion.utils.UiAnimations
 
 class ProfileFragment : Fragment() {
 
@@ -39,17 +40,25 @@ class ProfileFragment : Fragment() {
 
         loadProfileData()
         setupListeners()
+        UiAnimations.fadeSlideIn(binding.cardProfileHero, delayMs = 30L, offsetY = 18f)
     }
 
     private fun loadProfileData() {
         val user = sessionManager.getUser()
         binding.tvProfileName.text = user.fullName
-        binding.tvProfileRollNo.text = "Roll No: ${user.rollNumber}"
+        binding.tvProfileInitials.text = UiAnimations.extractInitials(user.fullName)
+        binding.tvProfileRollNo.text = if (user.rollNumber.isNotEmpty()) {
+            "Roll No: ${user.rollNumber}"
+        } else {
+            "Verified Student"
+        }
         binding.tvProfileEmail.text = user.email
         binding.tvProfileDept.text = "${user.department} • ${user.semester}"
     }
 
     private fun setupListeners() {
+        UiAnimations.applyPressScale(binding.btnSignOut)
+
         binding.cardProfileComplaints.setOnClickListener {
             startActivity(Intent(requireContext(), ComplaintsActivity::class.java))
         }

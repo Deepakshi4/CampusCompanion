@@ -11,8 +11,10 @@ import com.gna.campuscompanion.data.repositories.AnnouncementsRepository
 import com.gna.campuscompanion.data.repositories.AuthRepository
 import com.gna.campuscompanion.data.repositories.ComplaintsRepository
 import com.gna.campuscompanion.data.repositories.EventsRepository
+import com.gna.campuscompanion.data.sample.DataSeeder
 import com.gna.campuscompanion.databinding.ActivityAdminMainBinding
 import com.gna.campuscompanion.presentation.auth.LoginActivity
+import com.gna.campuscompanion.utils.UiAnimations
 import kotlinx.coroutines.launch
 
 class AdminMainActivity : AppCompatActivity() {
@@ -34,11 +36,23 @@ class AdminMainActivity : AppCompatActivity() {
         sessionManager = SessionManager(this)
         authRepository = AuthRepository(sessionManager)
 
+        UiAnimations.fadeSlideIn(binding.cardAdminHero, delayMs = 30L, offsetY = 18f)
         setupListeners()
-        loadMetrics()
+        lifecycleScope.launch {
+            DataSeeder(sessionManager).seedInitialDataIfNeeded()
+            loadMetrics()
+        }
     }
 
     private fun setupListeners() {
+        UiAnimations.applyPressScale(
+            binding.cardManageAnnouncements,
+            binding.cardManageEvents,
+            binding.cardManageComplaints,
+            binding.cardManageResources,
+            binding.btnAdminSignOut
+        )
+
         binding.cardManageAnnouncements.setOnClickListener {
             startActivity(Intent(this, AdminAnnouncementsActivity::class.java))
         }
@@ -73,21 +87,17 @@ class AdminMainActivity : AppCompatActivity() {
 
     private fun loadMetrics() {
         lifecycleScope.launch {
-            // Count circulars
             anncRepo.getAnnouncements().onSuccess {
-                binding.tvCountAnnouncements.text = it.size.toString()
+                UiAnimations.animateCounter(binding.tvCountAnnouncements, it.size)
             }
-            // Count events
             eventsRepo.getEvents().onSuccess {
-                binding.tvCountEvents.text = it.size.toString()
+                UiAnimations.animateCounter(binding.tvCountEvents, it.size)
             }
-            // Count complaints
             complaintsRepo.getAllComplaints().onSuccess {
-                binding.tvCountComplaints.text = it.size.toString()
+                UiAnimations.animateCounter(binding.tvCountComplaints, it.size)
             }
-            // Count resources
             resourcesRepo.getResources().onSuccess {
-                binding.tvCountResources.text = it.size.toString()
+                UiAnimations.animateCounter(binding.tvCountResources, it.size)
             }
         }
     }

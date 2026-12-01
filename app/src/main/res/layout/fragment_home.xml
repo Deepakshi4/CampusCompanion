@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/background_light">
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">
@@ -18,47 +18,93 @@
             android:orientation="vertical"
             android:paddingBottom="@dimen/spacing_3xl">
 
-            <!-- 1. Personalized Student Greeting Header Card -->
+            <!-- 1. Hero Student Greeting Card -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardHeroGreeting"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/spacing_lg"
                 android:layout_marginTop="@dimen/spacing_lg"
-                app:cardBackgroundColor="@color/brand_primary"
-                style="@style/Widget.Campus.Card">
+                app:cardCornerRadius="20dp"
+                style="@style/Widget.Campus.Card.Hero">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_gradient"
                     android:orientation="vertical"
                     android:padding="@dimen/spacing_xl">
 
-                    <TextView
-                        android:id="@+id/tvGreeting"
-                        android:layout_width="wrap_content"
+                    <!-- Top Row: Avatar Initials + Live Date Pill -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Good Morning,"
-                        android:textColor="@color/brand_accent_light"
-                        android:textSize="@dimen/text_subtitle" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvStudentName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_2xs"
-                        android:text="Rohan Sharma"
-                        android:textColor="@color/surface_white"
-                        android:textSize="@dimen/text_display"
-                        android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tvStudentInitials"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_avatar_circle"
+                            android:gravity="center"
+                            android:text="RS"
+                            android:textColor="@color/surface_white"
+                            android:textSize="@dimen/text_subtitle"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_md"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvGreeting"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Good Morning,"
+                                android:textColor="@color/brand_accent_light"
+                                android:textSize="@dimen/text_caption"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvStudentName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                android:text="Rohan Sharma"
+                                android:textColor="@color/surface_white"
+                                android:textSize="@dimen/text_headline"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvTodayDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_glass"
+                            android:paddingHorizontal="@dimen/spacing_md"
+                            android:paddingVertical="5dp"
+                            android:text="Dec 01"
+                            android:textColor="@color/surface_white"
+                            android:textSize="@dimen/text_micro"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvStudentDetails"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:background="@drawable/bg_pill_glass"
+                        android:paddingHorizontal="@dimen/spacing_md"
+                        android:paddingVertical="4dp"
                         android:text="Faculty of Computational Science • MCA 3rd Sem"
                         android:textColor="@color/divider_line"
-                        android:textSize="@dimen/text_caption" />
+                        android:textSize="@dimen/text_micro" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -70,11 +116,12 @@
                 android:layout_marginHorizontal="@dimen/spacing_lg"
                 android:layout_marginTop="@dimen/spacing_md"
                 app:cardBackgroundColor="@color/status_urgent_tint"
-                app:strokeColor="@color/status_urgent"
-                app:strokeWidth="1.5dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="1dp"
+                app:strokeColor="#F3B8B8"
+                app:strokeWidth="1.25dp"
                 android:visibility="gone"
-                tools:visibility="visible"
-                style="@style/Widget.Campus.Card">
+                tools:visibility="visible">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -83,11 +130,18 @@
                     android:padding="@dimen/spacing_md"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:src="@drawable/ic_urgent_alert"
-                        app:tint="@color/status_urgent" />
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_squircle_red">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_urgent_alert"
+                            app:tint="@color/status_urgent" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -100,6 +154,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/dash_urgent_alert"
+                            android:letterSpacing="0.06"
                             android:textColor="@color/status_urgent"
                             android:textSize="@dimen/text_micro"
                             android:textStyle="bold" />
@@ -110,7 +165,7 @@
                             android:layout_height="wrap_content"
                             android:text="End-Term Examination Schedule Released"
                             android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_caption"
+                            android:textSize="@dimen/text_body"
                             android:textStyle="bold"
                             android:maxLines="1"
                             android:ellipsize="end" />
@@ -153,8 +208,10 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_xs">
 
                     <FrameLayout
                         android:layout_width="@dimen/quick_action_size"
@@ -162,8 +219,8 @@
                         android:background="@drawable/bg_quick_action">
 
                         <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_map"
                             app:tint="@color/brand_accent_dark" />
@@ -172,10 +229,11 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:layout_marginTop="@dimen/spacing_sm"
                         android:text="@string/action_campus_map"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_caption"
+                        android:textStyle="bold"
                         android:gravity="center" />
                 </LinearLayout>
 
@@ -185,17 +243,19 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_xs">
 
                     <FrameLayout
                         android:layout_width="@dimen/quick_action_size"
                         android:layout_height="@dimen/quick_action_size"
-                        android:background="@drawable/bg_urgent_banner">
+                        android:background="@drawable/bg_squircle_red">
 
                         <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_emergency"
                             app:tint="@color/status_urgent" />
@@ -204,10 +264,11 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:layout_marginTop="@dimen/spacing_sm"
                         android:text="@string/action_emergency"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_caption"
+                        android:textStyle="bold"
                         android:gravity="center" />
                 </LinearLayout>
 
@@ -217,29 +278,32 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_xs">
 
                     <FrameLayout
                         android:layout_width="@dimen/quick_action_size"
                         android:layout_height="@dimen/quick_action_size"
-                        android:background="@drawable/bg_quick_action">
+                        android:background="@drawable/bg_squircle_amber">
 
                         <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_lost_found"
-                            app:tint="@color/brand_accent_dark" />
+                            app:tint="@color/tag_events_dark" />
                     </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:layout_marginTop="@dimen/spacing_sm"
                         android:text="@string/action_lost_found"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_caption"
+                        android:textStyle="bold"
                         android:gravity="center" />
                 </LinearLayout>
 
@@ -249,40 +313,43 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_xs">
 
                     <FrameLayout
                         android:layout_width="@dimen/quick_action_size"
                         android:layout_height="@dimen/quick_action_size"
-                        android:background="@drawable/bg_quick_action">
+                        android:background="@drawable/bg_squircle_blue">
 
                         <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_complaint"
-                            app:tint="@color/brand_accent_dark" />
+                            app:tint="@color/tag_academic" />
                     </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:layout_marginTop="@dimen/spacing_sm"
                         android:text="@string/action_complaints"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_caption"
+                        android:textStyle="bold"
                         android:gravity="center" />
                 </LinearLayout>
 
             </LinearLayout>
 
-            <!-- 4. Upcoming Events Preview -->
+            <!-- 4. Upcoming Events Horizontal Carousel -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/spacing_lg"
-                android:layout_marginTop="@dimen/spacing_2xl"
+                android:layout_marginTop="@dimen/spacing_xl"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
@@ -299,6 +366,7 @@
                     android:id="@+id/btnViewAllEvents"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:text="@string/dash_view_all"
                     android:textColor="@color/brand_accent_dark"
                     android:textSize="@dimen/text_caption"
@@ -310,15 +378,17 @@
                 android:id="@+id/rvDashboardEvents"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_sm"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:nestedScrollingEnabled="false" />
 
-            <!-- 5. Latest Announcements -->
+            <!-- 5. Latest Circulars + Interactive Category Filter Chips -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/spacing_lg"
-                android:layout_marginTop="@dimen/spacing_2xl"
+                android:layout_marginTop="@dimen/spacing_xl"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
@@ -335,6 +405,7 @@
                     android:id="@+id/btnViewAllAnnouncements"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
                     android:text="@string/dash_view_all"
                     android:textColor="@color/brand_accent_dark"
                     android:textSize="@dimen/text_caption"
@@ -342,13 +413,66 @@
                     android:padding="@dimen/spacing_xs" />
             </LinearLayout>
 
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/spacing_lg"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupCircularFilter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:singleSelection="true"
+                    app:selectionRequired="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAnncAll"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/annc_cat_all" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAnncExam"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/annc_cat_exam" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAnncPlacement"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/annc_cat_placement" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAnncAcademic"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/annc_cat_academic" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAnncEvents"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/annc_cat_events" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvDashboardAnnouncements"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_sm"
+                android:layout_marginTop="@dimen/spacing_xs"
                 android:nestedScrollingEnabled="false" />
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

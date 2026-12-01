@@ -4,12 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background_light"
-    android:padding="@dimen/spacing_lg">
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:padding="@dimen/spacing_lg"
         android:paddingBottom="@dimen/spacing_3xl">
 
         <TextView
@@ -28,32 +29,34 @@
             android:textColor="@color/text_secondary"
             android:textSize="@dimen/text_body" />
 
-        <!-- 1. Campus Map & Landmarks Card -->
+        <!-- 1. Featured Hero Card: Campus Map & Landmarks -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMapExplorer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xl"
-            style="@style/Widget.Campus.Card">
+            app:cardCornerRadius="20dp"
+            style="@style/Widget.Campus.Card.Hero">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_gradient"
                 android:orientation="horizontal"
-                android:padding="@dimen/spacing_lg"
+                android:padding="@dimen/spacing_xl"
                 android:gravity="center_vertical">
 
                 <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_quick_action">
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_pill_glass">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_map"
-                        app:tint="@color/brand_accent_dark" />
+                        app:tint="@color/brand_accent_light" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -66,8 +69,18 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="INTERACTIVE NAVIGATOR"
+                        android:letterSpacing="0.08"
+                        android:textColor="@color/brand_accent_light"
+                        android:textSize="@dimen/text_micro"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="GNA Campus Landmarks &amp; Map"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/surface_white"
                         android:textSize="@dimen/text_title"
                         android:textStyle="bold" />
 
@@ -75,8 +88,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_2xs"
-                        android:text="Find academic wings, labs, library, cafeteria &amp; navigate"
-                        android:textColor="@color/text_secondary"
+                        android:text="Blocks, labs, library &amp; turn-by-turn directions"
+                        android:textColor="@color/divider_line"
                         android:textSize="@dimen/text_caption" />
                 </LinearLayout>
 
@@ -85,131 +98,122 @@
                     android:layout_height="20dp"
                     android:src="@drawable/ic_arrow_back"
                     android:rotation="180"
-                    app:tint="@color/text_tertiary" />
+                    app:tint="@color/surface_white" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 2. Clubs & Societies Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardClubs"
+        <!-- 2. Bento 2-Column Row: Clubs & Lost/Found -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
-            style="@style/Widget.Campus.Card">
+            android:orientation="horizontal"
+            android:weightSum="2">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="@dimen/spacing_lg"
-                android:gravity="center_vertical">
-
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_quick_action">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_explore"
-                        app:tint="@color/brand_accent_dark" />
-                </FrameLayout>
+            <!-- Clubs & Societies -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardClubs"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                style="@style/Widget.Campus.Card">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/spacing_md"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_lg">
+
+                    <FrameLayout
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_squircle_purple">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_explore"
+                            app:tint="@color/tag_exam" />
+                    </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Clubs &amp; Student Societies"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:text="Clubs &amp; Societies"
                         android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_title"
+                        android:textSize="@dimen/text_subtitle"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_2xs"
-                        android:text="GNA Coding Guild, Robotics, Cultural &amp; Sports"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:text="Coding Guild, Robotics, Cultural &amp; Sports"
                         android:textColor="@color/text_secondary"
                         android:textSize="@dimen/text_caption" />
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_arrow_back"
-                    android:rotation="180"
-                    app:tint="@color/text_tertiary" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            <!-- Lost & Found -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardLostFound"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                style="@style/Widget.Campus.Card">
 
-        <!-- 3. Lost & Found Directory Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardLostFound"
-            android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_lg">
+
+                    <FrameLayout
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_squircle_amber">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_lost_found"
+                            app:tint="@color/tag_events_dark" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:text="Lost &amp; Found"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_subtitle"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:text="Report missing items or claim found belongings"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_caption" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- 3. Student Support Section Header -->
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            style="@style/Widget.Campus.Card">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="@dimen/spacing_lg"
-                android:gravity="center_vertical">
-
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_quick_action">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_lost_found"
-                        app:tint="@color/brand_accent_dark" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/spacing_md"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lost &amp; Found Board"
-                        android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_title"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_2xs"
-                        android:text="Report missing items or return discovered belongings"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="@dimen/text_caption" />
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_arrow_back"
-                    android:rotation="180"
-                    app:tint="@color/text_tertiary" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:text="Safety &amp; Student Support"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
 
         <!-- 4. Emergency Contacts Card -->
         <com.google.android.material.card.MaterialCardView
@@ -217,6 +221,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
+            app:strokeColor="#F3B8B8"
             style="@style/Widget.Campus.Card">
 
             <LinearLayout
@@ -229,7 +234,7 @@
                 <FrameLayout
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="@drawable/bg_urgent_banner">
+                    android:background="@drawable/bg_squircle_red">
 
                     <ImageView
                         android:layout_width="24dp"
@@ -251,7 +256,7 @@
                         android:layout_height="wrap_content"
                         android:text="Emergency Helplines &amp; SOS"
                         android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_title"
+                        android:textSize="@dimen/text_subtitle"
                         android:textStyle="bold" />
 
                     <TextView
@@ -269,7 +274,7 @@
                     android:layout_height="20dp"
                     android:src="@drawable/ic_arrow_back"
                     android:rotation="180"
-                    app:tint="@color/text_tertiary" />
+                    app:tint="@color/status_urgent" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -291,14 +296,14 @@
                 <FrameLayout
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="@drawable/bg_quick_action">
+                    android:background="@drawable/bg_squircle_blue">
 
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_complaint"
-                        app:tint="@color/brand_accent_dark" />
+                        app:tint="@color/tag_academic" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -313,7 +318,7 @@
                         android:layout_height="wrap_content"
                         android:text="Grievance Redressal Portal"
                         android:textColor="@color/text_primary"
-                        android:textSize="@dimen/text_title"
+                        android:textSize="@dimen/text_subtitle"
                         android:textStyle="bold" />
 
                     <TextView

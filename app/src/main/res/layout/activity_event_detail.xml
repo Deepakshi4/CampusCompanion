@@ -20,24 +20,29 @@
             <!-- Hero Banner -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="220dp">
+                android:layout_height="230dp">
 
                 <ImageView
                     android:id="@+id/ivHeroBanner"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
-                    android:background="@color/brand_primary_light" />
+                    android:background="@drawable/bg_hero_gradient" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_scrim_bottom" />
 
                 <ImageView
                     android:id="@+id/btnBack"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
                     android:layout_margin="@dimen/spacing_lg"
-                    android:background="@drawable/bg_status_pill"
-                    android:padding="@dimen/spacing_sm"
+                    android:background="@drawable/bg_pill_glass"
+                    android:padding="10dp"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/brand_primary" />
+                    app:tint="@color/surface_white" />
             </FrameLayout>
 
             <LinearLayout

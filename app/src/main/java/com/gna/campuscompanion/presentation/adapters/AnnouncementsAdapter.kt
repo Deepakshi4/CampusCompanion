@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.gna.campuscompanion.data.models.Announcement
 import com.gna.campuscompanion.databinding.ItemAnnouncementBinding
+import com.gna.campuscompanion.utils.UiAnimations
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -39,9 +40,13 @@ class AnnouncementsAdapter(
             binding.tvAuthor.text = item.authorName
             binding.tvUrgentBadge.visibility = if (item.isUrgent) View.VISIBLE else View.GONE
 
+            val style = UiAnimations.applyCategoryPill(binding.tvCategory, item.category, item.isUrgent)
+            binding.viewAccentStrip.setBackgroundColor(style.accentColor)
+
             val sdf = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
             binding.tvDate.text = sdf.format(Date(item.publishedAt))
 
+            UiAnimations.applyPressScale(binding.root)
             binding.root.setOnClickListener { onItemClick(item) }
         }
     }

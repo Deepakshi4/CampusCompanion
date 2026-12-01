@@ -12,6 +12,7 @@ import com.gna.campuscompanion.presentation.clubs.ClubsActivity
 import com.gna.campuscompanion.presentation.complaints.ComplaintsActivity
 import com.gna.campuscompanion.presentation.emergency.EmergencyContactsActivity
 import com.gna.campuscompanion.presentation.lostfound.LostFoundActivity
+import com.gna.campuscompanion.utils.UiAnimations
 
 class ExploreFragment : Fragment() {
 
@@ -29,6 +30,15 @@ class ExploreFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        UiAnimations.applyPressScale(
+            binding.cardMapExplorer,
+            binding.cardClubs,
+            binding.cardLostFound,
+            binding.cardEmergency,
+            binding.cardComplaints
+        )
+        UiAnimations.fadeSlideIn(binding.cardMapExplorer, delayMs = 30L, offsetY = 18f)
 
         binding.cardMapExplorer.setOnClickListener {
             startActivity(Intent(requireContext(), CampusMapActivity::class.java))

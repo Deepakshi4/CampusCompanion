@@ -11,6 +11,7 @@ import com.gna.campuscompanion.data.repositories.AuthRepository
 import com.gna.campuscompanion.databinding.ActivityLoginBinding
 import com.gna.campuscompanion.presentation.admin.AdminMainActivity
 import com.gna.campuscompanion.presentation.dashboard.StudentMainActivity
+import com.gna.campuscompanion.utils.UiAnimations
 import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
@@ -26,6 +27,9 @@ class LoginActivity : AppCompatActivity() {
 
         sessionManager = SessionManager(this)
         authRepository = AuthRepository(sessionManager)
+
+        UiAnimations.fadeSlideIn(binding.cardLoginSheet, delayMs = 80L, offsetY = 28f)
+        UiAnimations.applyPressScale(binding.btnSignIn, binding.btnDemoStudent, binding.btnDemoAdmin)
 
         setupListeners()
     }
@@ -58,15 +62,20 @@ class LoginActivity : AppCompatActivity() {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
 
-        // Demo quick fills
         binding.btnDemoStudent.setOnClickListener {
             binding.etEmail.setText("student@gna.edu.in")
             binding.etPassword.setText("student123")
+            binding.tilEmail.error = null
+            binding.tilPassword.error = null
+            Toast.makeText(this, "Student demo credentials filled", Toast.LENGTH_SHORT).show()
         }
 
         binding.btnDemoAdmin.setOnClickListener {
             binding.etEmail.setText("admin@gna.edu.in")
             binding.etPassword.setText("admin123")
+            binding.tilEmail.error = null
+            binding.tilPassword.error = null
+            Toast.makeText(this, "Admin demo credentials filled", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -87,6 +96,7 @@ class LoginActivity : AppCompatActivity() {
                 } else {
                     startActivity(Intent(this@LoginActivity, StudentMainActivity::class.java))
                 }
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
                 finish()
             } else {
                 val errorMsg = result.exceptionOrNull()?.message ?: "Login failed"

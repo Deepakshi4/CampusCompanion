@@ -31,7 +31,7 @@ class ReportItemActivity : AppCompatActivity() {
 
         binding.btnSubmitReport.setOnClickListener {
             val title = binding.etTitle.text.toString().trim()
-            val category = binding.etCategory.text.toString().trim()
+            val category = binding.etCategory.text.toString().trim().ifEmpty { "General" }
             val location = binding.etLocation.text.toString().trim()
             val description = binding.etDescription.text.toString().trim()
             val type = if (binding.rbLost.isChecked) "lost" else "found"
@@ -67,9 +67,19 @@ class ReportItemActivity : AppCompatActivity() {
 
             binding.btnSubmitReport.isEnabled = false
             lifecycleScope.launch {
-                lostFoundRepo.reportItem(item)
-                Toast.makeText(this@ReportItemActivity, "Item listing published successfully!", Toast.LENGTH_SHORT).show()
-                finish()
+                val result = lostFoundRepo.reportItem(item)
+                if (result.isSuccess) {
+                    Toast.makeText(
+                        this@ReportItemActivity,
+                        "Item listing published successfully!",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    finish()
+                } else {
+                    binding.btnSubmitReport.isEnabled = true
+                    val err = result.exceptionOrNull()?.message ?: "Failed to publish listing"
+                    Toast.makeText(this@ReportItemActivity, err, Toast.LENGTH_LONG).show()
+                }
             }
         }
     }

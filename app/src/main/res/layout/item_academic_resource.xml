@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/spacing_lg"
-    android:layout_marginVertical="@dimen/spacing_xs"
-    style="@style/Widget.Campus.Card">
+    android:layout_marginVertical="5dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/divider_line"
+    app:cardBackgroundColor="@color/surface_card"
+    app:rippleColor="@color/brand_accent_tint">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,10 +19,24 @@
         android:padding="@dimen/spacing_lg"
         android:gravity="center_vertical">
 
+        <FrameLayout
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_squircle_blue">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_resources"
+                app:tint="@color/tag_academic" />
+        </FrameLayout>
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_md"
             android:orientation="vertical">
 
             <LinearLayout
@@ -32,7 +50,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_tag_chip"
                     android:paddingHorizontal="@dimen/spacing_sm"
-                    android:paddingVertical="@dimen/spacing_2xs"
+                    android:paddingVertical="3dp"
                     android:text="MCA • Sem 3"
                     android:textColor="@color/brand_accent_dark"
                     android:textSize="@dimen/text_micro"
@@ -45,7 +63,7 @@
                     android:layout_marginStart="@dimen/spacing_xs"
                     android:background="@drawable/bg_status_pill"
                     android:paddingHorizontal="@dimen/spacing_sm"
-                    android:paddingVertical="@dimen/spacing_2xs"
+                    android:paddingVertical="3dp"
                     android:text="PDF • 2.8 MB"
                     android:textColor="@color/text_secondary"
                     android:textSize="@dimen/text_micro" />
@@ -56,9 +74,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xs"
+                android:maxLines="2"
+                android:ellipsize="end"
                 android:text="Distributed Operating Systems — Unit 1 &amp; 2 Lecture Notes"
                 android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_title"
+                android:textSize="@dimen/text_subtitle"
                 android:textStyle="bold" />
 
             <TextView
@@ -66,6 +86,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_2xs"
+                android:maxLines="1"
+                android:ellipsize="end"
                 android:text="Uploaded by: Dr. Vikrant Sharma (FCS)"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/text_caption" />
@@ -75,10 +97,13 @@
             android:id="@+id/btnDownloadResource"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/btn_height_compact"
-            android:layout_marginStart="@dimen/spacing_md"
-            android:text="Download"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:text="Open"
             android:textSize="@dimen/text_caption"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             app:icon="@drawable/ic_download"
+            app:iconSize="16dp"
             style="@style/Widget.Campus.Button.Primary" />
 
     </LinearLayout>

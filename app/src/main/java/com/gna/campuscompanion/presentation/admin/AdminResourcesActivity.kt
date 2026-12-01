@@ -1,5 +1,7 @@
 package com.gna.campuscompanion.presentation.admin
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -8,8 +10,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.gna.campuscompanion.data.local.SessionManager
 import com.gna.campuscompanion.data.models.AcademicResource
 import com.gna.campuscompanion.data.repositories.AcademicRepository
+import com.gna.campuscompanion.data.sample.DataSeeder
 import com.gna.campuscompanion.databinding.ActivityAdminResourcesBinding
 import com.gna.campuscompanion.presentation.adapters.AcademicResourcesAdapter
 import kotlinx.coroutines.launch
@@ -28,7 +32,7 @@ class AdminResourcesActivity : AppCompatActivity() {
         binding.toolbarAdminResources.setNavigationOnClickListener { finish() }
 
         adapter = AcademicResourcesAdapter(emptyList()) { res ->
-            Toast.makeText(this, "Title: ${res.title}\nCourse: ${res.course} Sem ${res.semester}", Toast.LENGTH_SHORT).show()
+            showResourceOptionsDialog(res)
         }
         binding.rvAdminResources.layoutManager = LinearLayoutManager(this)
         binding.rvAdminResources.adapter = adapter
@@ -37,7 +41,10 @@ class AdminResourcesActivity : AppCompatActivity() {
             showUploadDialog()
         }
 
-        loadResources()
+        lifecycleScope.launch {
+            DataSeeder(SessionManager(this@AdminResourcesActivity)).seedInitialDataIfNeeded()
+            loadResources()
+        }
     }
 
     private fun loadResources() {
@@ -45,6 +52,35 @@ class AdminResourcesActivity : AppCompatActivity() {
             val result = resourcesRepo.getResources()
             adapter.updateList(result.getOrDefault(emptyList()))
         }
+    }
+
+    private fun showResourceOptionsDialog(res: AcademicResource) {
+        AlertDialog.Builder(this)
+            .setTitle(res.title)
+            .setMessage("Subject: ${res.subject}\nCourse: ${res.course} • Sem ${res.semester}\nUploaded by: ${res.uploadedByName}")
+            .setPositiveButton("Open PDF") { _, _ ->
+                if (res.fileUrl.isNotEmpty()) {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(res.fileUrl)))
+                    } catch (e: Exception) {
+                        Toast.makeText(this, "No app found to open link.", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+            .setNeutralButton("Delete Note") { _, _ ->
+                lifecycleScope.launch {
+                    val result = resourcesRepo.deleteResource(res.id)
+                    if (result.isSuccess) {
+                        Toast.makeText(this@AdminResourcesActivity, "Resource removed.", Toast.LENGTH_SHORT).show()
+                        loadResources()
+                    } else {
+                        val err = result.exceptionOrNull()?.message ?: "Failed to remove resource"
+                        Toast.makeText(this@AdminResourcesActivity, err, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+            .setNegativeButton("Close", null)
+            .show()
     }
 
     private fun showUploadDialog() {
@@ -91,10 +127,17 @@ class AdminResourcesActivity : AppCompatActivity() {
                         uploadedByName = "Faculty of Computational Science (FCS)"
                     )
                     lifecycleScope.launch {
-                        resourcesRepo.uploadResource(resource)
-                        Toast.makeText(this@AdminResourcesActivity, "Notes added successfully!", Toast.LENGTH_SHORT).show()
-                        loadResources()
+                        val result = resourcesRepo.uploadResource(resource)
+                        if (result.isSuccess) {
+                            Toast.makeText(this@AdminResourcesActivity, "Notes added successfully!", Toast.LENGTH_SHORT).show()
+                            loadResources()
+                        } else {
+                            val err = result.exceptionOrNull()?.message ?: "Failed to upload notes"
+                            Toast.makeText(this@AdminResourcesActivity, err, Toast.LENGTH_LONG).show()
+                        }
                     }
+                } else {
+                    Toast.makeText(this, "Subject and title are required.", Toast.LENGTH_SHORT).show()
                 }
             }
             .setNegativeButton("Cancel", null)

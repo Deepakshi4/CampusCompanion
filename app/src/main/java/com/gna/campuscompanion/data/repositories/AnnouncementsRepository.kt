@@ -10,6 +10,11 @@ class AnnouncementsRepository(
     private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
 ) {
 
+    companion object {
+        private val localFallback = GnaSampleData.getSampleAnnouncements().toMutableList()
+        private var hasBeenModified = false
+    }
+
     suspend fun getAnnouncements(): Result<List<Announcement>> {
         return try {
             val snapshot = firestore.collection("announcements")
@@ -18,15 +23,26 @@ class AnnouncementsRepository(
                 .await()
 
             if (!snapshot.isEmpty) {
-                val list = snapshot.toObjects(Announcement::class.java)
+                val list = snapshot.documents.mapNotNull { doc ->
+                    doc.toObject(Announcement::class.java)?.let {
+                        if (it.id.isEmpty()) it.copy(id = doc.id) else it
+                    }
+                }
                 Result.success(list)
             } else {
-                // If Firestore collection is empty, return GNA sample data
-                Result.success(GnaSampleData.getSampleAnnouncements())
+                val alreadySeeded = try {
+                    firestore.collection("app_meta").document("seed_v1").get().await().exists()
+                } catch (_: Exception) {
+                    false
+                }
+                if (hasBeenModified || alreadySeeded) {
+                    Result.success(emptyList())
+                } else {
+                    Result.success(localFallback.toList())
+                }
             }
         } catch (e: Exception) {
-            // Fallback gracefully on network / security rules exception
-            Result.success(GnaSampleData.getSampleAnnouncements())
+            Result.success(localFallback.toList())
         }
     }
 
@@ -39,6 +55,9 @@ class AnnouncementsRepository(
             }
             val finalAnnc = announcement.copy(id = docRef.id)
             docRef.set(finalAnnc).await()
+            hasBeenModified = true
+            localFallback.removeAll { it.id == finalAnnc.id }
+            localFallback.add(0, finalAnnc)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
@@ -46,8 +65,19 @@ class AnnouncementsRepository(
     }
 
     suspend fun deleteAnnouncement(id: String): Result<Unit> {
+        if (id.isBlank()) return Result.failure(IllegalArgumentException("Invalid announcement ID"))
         return try {
             firestore.collection("announcements").document(id).delete().await()
+            // Mark seed marker so deleted sample notices do not resurrect if the last item was removed
+            try {
+                firestore.collection("app_meta").document("seed_v1")
+                    .set(mapOf("seededAt" to System.currentTimeMillis()))
+                    .await()
+            } catch (_: Exception) {
+                // Ignore if marker write isn't permitted; local flag still prevents resurrection in-session
+            }
+            hasBeenModified = true
+            localFallback.removeAll { it.id == id }
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

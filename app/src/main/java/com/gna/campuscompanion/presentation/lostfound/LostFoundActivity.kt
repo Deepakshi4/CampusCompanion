@@ -1,6 +1,7 @@
 package com.gna.campuscompanion.presentation.lostfound
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -14,6 +15,7 @@ import com.gna.campuscompanion.data.models.LostFoundItem
 import com.gna.campuscompanion.data.repositories.LostFoundRepository
 import com.gna.campuscompanion.databinding.ActivityLostFoundBinding
 import com.gna.campuscompanion.presentation.adapters.LostFoundAdapter
+import com.gna.campuscompanion.utils.UiAnimations
 import kotlinx.coroutines.launch
 
 class LostFoundActivity : AppCompatActivity() {
@@ -59,6 +61,8 @@ class LostFoundActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
+        UiAnimations.applyPressScale(binding.btnTabLost, binding.btnTabFound, scaleDown = 0.97f)
+
         binding.btnTabLost.setOnClickListener {
             if (!isLostTab) {
                 isLostTab = true
@@ -83,14 +87,14 @@ class LostFoundActivity : AppCompatActivity() {
         val textSecondary = ContextCompat.getColor(this, R.color.text_secondary)
 
         if (isLostTab) {
-            binding.btnTabLost.setBackgroundColor(primaryColor)
+            binding.btnTabLost.backgroundTintList = ColorStateList.valueOf(primaryColor)
             binding.btnTabLost.setTextColor(textWhite)
-            binding.btnTabFound.setBackgroundColor(transparent)
+            binding.btnTabFound.backgroundTintList = ColorStateList.valueOf(transparent)
             binding.btnTabFound.setTextColor(textSecondary)
         } else {
-            binding.btnTabFound.setBackgroundColor(primaryColor)
+            binding.btnTabFound.backgroundTintList = ColorStateList.valueOf(primaryColor)
             binding.btnTabFound.setTextColor(textWhite)
-            binding.btnTabLost.setBackgroundColor(transparent)
+            binding.btnTabLost.backgroundTintList = ColorStateList.valueOf(transparent)
             binding.btnTabLost.setTextColor(textSecondary)
         }
     }
@@ -122,9 +126,14 @@ class LostFoundActivity : AppCompatActivity() {
             }
             .setNeutralButton("Mark as Resolved") { _, _ ->
                 lifecycleScope.launch {
-                    lostFoundRepo.markResolved(item.id)
-                    Toast.makeText(this@LostFoundActivity, "Item marked as resolved.", Toast.LENGTH_SHORT).show()
-                    loadItems()
+                    val result = lostFoundRepo.markResolved(item.id)
+                    if (result.isSuccess) {
+                        Toast.makeText(this@LostFoundActivity, "Item marked as resolved.", Toast.LENGTH_SHORT).show()
+                        loadItems()
+                    } else {
+                        val err = result.exceptionOrNull()?.message ?: "Failed to update item"
+                        Toast.makeText(this@LostFoundActivity, err, Toast.LENGTH_LONG).show()
+                    }
                 }
             }
             .setNegativeButton("Close", null)

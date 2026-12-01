@@ -8,8 +8,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.gna.campuscompanion.data.local.SessionManager
 import com.gna.campuscompanion.data.models.Event
 import com.gna.campuscompanion.data.repositories.EventsRepository
+import com.gna.campuscompanion.data.sample.DataSeeder
 import com.gna.campuscompanion.databinding.ActivityAdminEventsBinding
 import com.gna.campuscompanion.presentation.adapters.EventsAdapter
 import kotlinx.coroutines.launch
@@ -37,7 +39,10 @@ class AdminEventsActivity : AppCompatActivity() {
             showCreateEventDialog()
         }
 
-        loadEvents()
+        lifecycleScope.launch {
+            DataSeeder(SessionManager(this@AdminEventsActivity)).seedInitialDataIfNeeded()
+            loadEvents()
+        }
     }
 
     private fun loadEvents() {
@@ -86,10 +91,17 @@ class AdminEventsActivity : AppCompatActivity() {
                         status = "Open"
                     )
                     lifecycleScope.launch {
-                        eventsRepo.createEvent(event)
-                        Toast.makeText(this@AdminEventsActivity, "Event scheduled successfully!", Toast.LENGTH_SHORT).show()
-                        loadEvents()
+                        val result = eventsRepo.createEvent(event)
+                        if (result.isSuccess) {
+                            Toast.makeText(this@AdminEventsActivity, "Event scheduled successfully!", Toast.LENGTH_SHORT).show()
+                            loadEvents()
+                        } else {
+                            val err = result.exceptionOrNull()?.message ?: "Failed to create event"
+                            Toast.makeText(this@AdminEventsActivity, err, Toast.LENGTH_LONG).show()
+                        }
                     }
+                } else {
+                    Toast.makeText(this, "Event title is required.", Toast.LENGTH_SHORT).show()
                 }
             }
             .setNegativeButton("Cancel", null)
@@ -97,17 +109,37 @@ class AdminEventsActivity : AppCompatActivity() {
     }
 
     private fun showEventAdminOptions(event: Event) {
+        val nextStatus = if (event.status.equals("Closed", ignoreCase = true)) "Open" else "Closed"
+        val toggleLabel = if (nextStatus == "Closed") "Close Registration" else "Reopen Registration"
+
         AlertDialog.Builder(this)
             .setTitle(event.title)
             .setMessage("Venue: ${event.venue}\nDate: ${event.eventDate}\nConfirmed Attendees: ${event.registeredCount} / ${event.capacity}\nStatus: ${event.status}")
-            .setPositiveButton("Close Registration") { _, _ ->
+            .setPositiveButton(toggleLabel) { _, _ ->
                 lifecycleScope.launch {
-                    eventsRepo.createEvent(event.copy(status = "Closed"))
-                    Toast.makeText(this@AdminEventsActivity, "Event registration closed.", Toast.LENGTH_SHORT).show()
-                    loadEvents()
+                    val result = eventsRepo.createEvent(event.copy(status = nextStatus))
+                    if (result.isSuccess) {
+                        Toast.makeText(this@AdminEventsActivity, "Event marked $nextStatus.", Toast.LENGTH_SHORT).show()
+                        loadEvents()
+                    } else {
+                        val err = result.exceptionOrNull()?.message ?: "Failed to update event"
+                        Toast.makeText(this@AdminEventsActivity, err, Toast.LENGTH_LONG).show()
+                    }
                 }
             }
-            .setNegativeButton("Done", null)
+            .setNeutralButton("Delete Event") { _, _ ->
+                lifecycleScope.launch {
+                    val result = eventsRepo.deleteEvent(event.id)
+                    if (result.isSuccess) {
+                        Toast.makeText(this@AdminEventsActivity, "Event removed.", Toast.LENGTH_SHORT).show()
+                        loadEvents()
+                    } else {
+                        val err = result.exceptionOrNull()?.message ?: "Failed to delete event"
+                        Toast.makeText(this@AdminEventsActivity, err, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+            .setNegativeButton("Cancel", null)
             .show()
     }
 }

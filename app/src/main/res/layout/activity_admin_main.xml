@@ -16,21 +16,26 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/adminToolbar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/app_bar_height"
+            android:layout_height="?attr/actionBarSize"
             android:background="@color/brand_primary_dark"
             app:title="@string/admin_title"
-            app:titleTextColor="@color/text_on_primary">
+            app:titleTextColor="@color/text_on_primary"
+            app:titleTextAppearance="@style/TextAppearance.Material3.TitleMedium"
+            app:subtitle="@string/university_name"
+            app:subtitleTextColor="@color/brand_accent_light"
+            app:subtitleTextAppearance="@style/TextAppearance.Material3.LabelSmall">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAdminSignOut"
                 android:layout_width="wrap_content"
-                android:layout_height="32dp"
+                android:layout_height="34dp"
                 android:layout_gravity="end"
-                android:layout_marginEnd="@dimen/spacing_lg"
+                android:layout_marginEnd="@dimen/spacing_md"
                 android:text="Sign Out"
                 android:textSize="@dimen/text_micro"
+                android:textStyle="bold"
                 android:textColor="@color/status_urgent"
-                android:backgroundTint="@color/status_urgent_tint"
+                app:backgroundTint="@color/status_urgent_tint"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 app:cornerRadius="@dimen/radius_full" />
@@ -42,22 +47,51 @@
             android:orientation="vertical"
             android:padding="@dimen/spacing_lg">
 
-            <!-- Admin Welcome -->
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Admin Hero Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardAdminHero"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Administrator Dashboard"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_display"
-                android:textStyle="bold" />
+                app:cardCornerRadius="20dp"
+                style="@style/Widget.Campus.Card.Hero">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Manage campus communications, events, grievances and academic content"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/text_body" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_gradient"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_xl">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_glass"
+                        android:paddingHorizontal="@dimen/spacing_md"
+                        android:paddingVertical="4dp"
+                        android:text="FACULTY &amp; ADMIN CONSOLE"
+                        android:letterSpacing="0.08"
+                        android:textColor="@color/brand_accent_light"
+                        android:textSize="@dimen/text_micro"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:text="Administrator Dashboard"
+                        android:textColor="@color/surface_white"
+                        android:textSize="@dimen/text_headline"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_2xs"
+                        android:text="Live telemetry for circulars, events, grievances &amp; notes"
+                        android:textColor="@color/divider_line"
+                        android:textSize="@dimen/text_caption" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- 4 Metrics Overview Grid -->
             <LinearLayout
@@ -72,20 +106,34 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/spacing_xs"
+                    android:layout_marginEnd="6dp"
                     style="@style/Widget.Campus.Card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="@dimen/spacing_md">
+                        android:padding="@dimen/spacing_lg">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_squircle_blue">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_resources"
+                                app:tint="@color/tag_academic" />
+                        </FrameLayout>
 
                         <TextView
                             android:id="@+id/tvCountAnnouncements"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="4"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="0"
                             android:textColor="@color/brand_primary"
                             android:textSize="@dimen/text_display"
                             android:textStyle="bold" />
@@ -104,21 +152,35 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_marginStart="6dp"
                     style="@style/Widget.Campus.Card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="@dimen/spacing_md">
+                        android:padding="@dimen/spacing_lg">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_quick_action">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_events"
+                                app:tint="@color/brand_accent_dark" />
+                        </FrameLayout>
 
                         <TextView
                             android:id="@+id/tvCountEvents"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="3"
-                            android:textColor="@color/brand_accent"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="0"
+                            android:textColor="@color/brand_accent_dark"
                             android:textSize="@dimen/text_display"
                             android:textStyle="bold" />
 
@@ -135,7 +197,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_sm"
+                android:layout_marginTop="10dp"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
@@ -144,20 +206,34 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/spacing_xs"
+                    android:layout_marginEnd="6dp"
                     style="@style/Widget.Campus.Card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="@dimen/spacing_md">
+                        android:padding="@dimen/spacing_lg">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_squircle_amber">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_complaint"
+                                app:tint="@color/tag_events_dark" />
+                        </FrameLayout>
 
                         <TextView
                             android:id="@+id/tvCountComplaints"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="1"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="0"
                             android:textColor="@color/status_warning"
                             android:textSize="@dimen/text_display"
                             android:textStyle="bold" />
@@ -165,7 +241,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pending Grievances"
+                            android:text="Total Grievances"
                             android:textColor="@color/text_secondary"
                             android:textSize="@dimen/text_caption" />
                     </LinearLayout>
@@ -176,20 +252,34 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_marginStart="6dp"
                     style="@style/Widget.Campus.Card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="@dimen/spacing_md">
+                        android:padding="@dimen/spacing_lg">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_squircle_green">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_download"
+                                app:tint="@color/status_success" />
+                        </FrameLayout>
 
                         <TextView
                             android:id="@+id/tvCountResources"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="4"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="0"
                             android:textColor="@color/status_success"
                             android:textSize="@dimen/text_display"
                             android:textStyle="bold" />
@@ -229,11 +319,18 @@
                     android:padding="@dimen/spacing_lg"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_resources"
-                        app:tint="@color/brand_primary" />
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_squircle_blue">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_resources"
+                            app:tint="@color/tag_academic" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -247,7 +344,7 @@
                             android:layout_height="wrap_content"
                             android:text="Publish &amp; Broadcast Circulars"
                             android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_body"
+                            android:textSize="@dimen/text_subtitle"
                             android:textStyle="bold" />
 
                         <TextView
@@ -259,8 +356,8 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_back"
                         android:rotation="180"
                         app:tint="@color/text_tertiary" />
@@ -282,11 +379,18 @@
                     android:padding="@dimen/spacing_lg"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_events"
-                        app:tint="@color/brand_accent" />
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_quick_action">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_events"
+                            app:tint="@color/brand_accent_dark" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -300,7 +404,7 @@
                             android:layout_height="wrap_content"
                             android:text="Schedule &amp; Manage Campus Events"
                             android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_body"
+                            android:textSize="@dimen/text_subtitle"
                             android:textStyle="bold" />
 
                         <TextView
@@ -312,8 +416,8 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_back"
                         android:rotation="180"
                         app:tint="@color/text_tertiary" />
@@ -335,11 +439,18 @@
                     android:padding="@dimen/spacing_lg"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_complaint"
-                        app:tint="@color/status_warning" />
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_squircle_amber">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_complaint"
+                            app:tint="@color/tag_events_dark" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -353,7 +464,7 @@
                             android:layout_height="wrap_content"
                             android:text="Triage Student Grievances"
                             android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_body"
+                            android:textSize="@dimen/text_subtitle"
                             android:textStyle="bold" />
 
                         <TextView
@@ -365,8 +476,8 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_back"
                         android:rotation="180"
                         app:tint="@color/text_tertiary" />
@@ -388,11 +499,18 @@
                     android:padding="@dimen/spacing_lg"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_download"
-                        app:tint="@color/status_success" />
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_squircle_green">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_download"
+                            app:tint="@color/status_success" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -406,7 +524,7 @@
                             android:layout_height="wrap_content"
                             android:text="Upload Academic Course Notes (PDF)"
                             android:textColor="@color/text_primary"
-                            android:textSize="@dimen/text_body"
+                            android:textSize="@dimen/text_subtitle"
                             android:textStyle="bold" />
 
                         <TextView
@@ -418,8 +536,8 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_back"
                         android:rotation="180"
                         app:tint="@color/text_tertiary" />

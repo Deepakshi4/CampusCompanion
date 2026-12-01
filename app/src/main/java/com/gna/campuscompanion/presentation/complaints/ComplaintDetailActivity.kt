@@ -66,6 +66,13 @@ class ComplaintDetailActivity : AppCompatActivity() {
                 binding.dotResolved.background = activeBg
                 binding.txtResolved.setTextColor(textPrimary)
             }
+            "rejected" -> {
+                binding.dotSubmitted.background = activeBg
+                binding.dotReview.background = activeBg
+                binding.dotResolved.background = ContextCompat.getDrawable(this, R.drawable.bg_squircle_red)
+                binding.txtResolved.text = "4. Closed / Rejected by Admin"
+                binding.txtResolved.setTextColor(ContextCompat.getColor(this, R.color.status_urgent))
+            }
         }
     }
 }

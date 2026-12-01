@@ -2,25 +2,69 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardEventRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/spacing_lg"
     android:layout_marginVertical="@dimen/spacing_sm"
-    style="@style/Widget.Campus.Card">
+    app:cardCornerRadius="18dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/divider_line"
+    app:cardBackgroundColor="@color/surface_card"
+    app:rippleColor="@color/brand_accent_tint">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Banner Image -->
-        <ImageView
-            android:id="@+id/ivEventBanner"
+        <!-- Banner with Scrim & Floating Badges -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="140dp"
-            android:scaleType="centerCrop"
-            android:background="@color/brand_primary_light"
-            tools:src="@tools:sample/backgrounds/scenic" />
+            android:layout_height="148dp">
+
+            <ImageView
+                android:id="@+id/ivEventBanner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="@drawable/bg_hero_gradient"
+                tools:src="@tools:sample/backgrounds/scenic" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_scrim_bottom" />
+
+            <TextView
+                android:id="@+id/tvEventCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="@dimen/spacing_md"
+                android:background="@drawable/bg_tag_chip"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="4dp"
+                android:text="Technical"
+                android:textColor="@color/brand_accent_dark"
+                android:textSize="@dimen/text_micro"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvEventDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="@dimen/spacing_md"
+                android:background="@drawable/bg_pill_glass"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="4dp"
+                android:text="Dec 10, 2026 • 09:00 AM"
+                android:textColor="@color/surface_white"
+                android:textSize="@dimen/text_micro"
+                android:textStyle="bold" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -28,66 +72,62 @@
             android:orientation="vertical"
             android:padding="@dimen/spacing_lg">
 
-            <!-- Category & Date Badge -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:id="@+id/tvEventCategory"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_tag_chip"
-                    android:paddingHorizontal="@dimen/spacing_sm"
-                    android:paddingVertical="@dimen/spacing_2xs"
-                    android:text="Technical"
-                    android:textColor="@color/brand_accent_dark"
-                    android:textSize="@dimen/text_caption"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:id="@+id/tvEventDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Dec 10, 2026 • 09:00 AM"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="@dimen/text_caption"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
             <!-- Event Title -->
             <TextView
                 android:id="@+id/tvEventTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_sm"
+                android:maxLines="2"
+                android:ellipsize="end"
                 android:text="GNA HackSprint 2026: 24-Hour AI Hackathon"
                 android:textColor="@color/text_primary"
                 android:textSize="@dimen/text_title"
                 android:textStyle="bold" />
 
-            <!-- Venue -->
-            <TextView
-                android:id="@+id/tvEventVenue"
+            <!-- Venue with icon -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xs"
-                android:text="Computer Science Lab 3, FCS Block"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/text_body" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_map"
+                    app:tint="@color/text_tertiary" />
+
+                <TextView
+                    android:id="@+id/tvEventVenue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Computer Science Lab 3, FCS Block"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_caption" />
+            </LinearLayout>
+
+            <!-- Live Seat Capacity Bar -->
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/pbSeatCapacity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:max="100"
+                android:progress="70"
+                app:indicatorColor="@color/brand_accent"
+                app:trackColor="@color/divider_line"
+                app:trackCornerRadius="@dimen/radius_full"
+                app:trackThickness="6dp" />
 
             <!-- Seats & CTA Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginTop="@dimen/spacing_sm"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
@@ -96,7 +136,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="84 / 120 Seats Reserved"
+                    android:text="36 spots left • 84/120"
                     android:textColor="@color/brand_accent_dark"
                     android:textSize="@dimen/text_caption"
                     android:textStyle="bold" />
@@ -105,8 +145,10 @@
                     android:id="@+id/btnEventAction"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/btn_height_compact"
-                    android:text="View Details"
+                    android:text="Reserve Seat"
                     android:textSize="@dimen/text_caption"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
                     style="@style/Widget.Campus.Button.Primary" />
             </LinearLayout>
 

@@ -1,6 +1,7 @@
 package com.gna.campuscompanion.presentation.events
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,6 +17,7 @@ import com.gna.campuscompanion.data.repositories.EventsRepository
 import com.gna.campuscompanion.databinding.FragmentEventsBinding
 import com.gna.campuscompanion.presentation.adapters.EventRegistrationsAdapter
 import com.gna.campuscompanion.presentation.adapters.EventsAdapter
+import com.gna.campuscompanion.utils.UiAnimations
 import kotlinx.coroutines.launch
 
 class EventsFragment : Fragment() {
@@ -82,6 +84,8 @@ class EventsFragment : Fragment() {
     }
 
     private fun setupTabs() {
+        UiAnimations.applyPressScale(binding.btnTabUpcoming, binding.btnTabMyPasses, scaleDown = 0.97f)
+
         binding.btnTabUpcoming.setOnClickListener {
             if (!isUpcomingTab) {
                 isUpcomingTab = true
@@ -108,14 +112,14 @@ class EventsFragment : Fragment() {
         val textSecondary = ContextCompat.getColor(requireContext(), R.color.text_secondary)
 
         if (isUpcomingTab) {
-            binding.btnTabUpcoming.setBackgroundColor(primaryColor)
+            binding.btnTabUpcoming.backgroundTintList = ColorStateList.valueOf(primaryColor)
             binding.btnTabUpcoming.setTextColor(textWhite)
-            binding.btnTabMyPasses.setBackgroundColor(transparent)
+            binding.btnTabMyPasses.backgroundTintList = ColorStateList.valueOf(transparent)
             binding.btnTabMyPasses.setTextColor(textSecondary)
         } else {
-            binding.btnTabMyPasses.setBackgroundColor(primaryColor)
+            binding.btnTabMyPasses.backgroundTintList = ColorStateList.valueOf(primaryColor)
             binding.btnTabMyPasses.setTextColor(textWhite)
-            binding.btnTabUpcoming.setBackgroundColor(transparent)
+            binding.btnTabUpcoming.backgroundTintList = ColorStateList.valueOf(transparent)
             binding.btnTabUpcoming.setTextColor(textSecondary)
         }
     }
